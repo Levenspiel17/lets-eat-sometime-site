@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lets-eat-sometime.vercel.app/sitemap.xml
