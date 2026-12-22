@@ -832,6 +832,11 @@ PAGE = r"""<!doctype html>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/site.js" defer></script>
 <script src="assets/quiz.js" defer></script>
+<!-- Vercel Web Analytics (free Hobby) -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
 """
@@ -893,7 +898,11 @@ def main():
         'a{color:#AE3822}h1{font-size:28px;margin:0 0 8px}p{margin:0 0 18px}</style></head>'
         '<body><main><h1>404 — this page isn’t in the rulebook.</h1>'
         '<p>Head back to the quiz, the 50-rule checklist and the free chapters.</p>'
-        '<p><a href="/">Open the “Let’s Eat Sometime” QR companion →</a></p></main></body></html>\n',
+        '<p><a href="/">Open the “Let’s Eat Sometime” QR companion →</a></p></main>'
+        '<!-- Vercel Web Analytics (free Hobby) -->'
+        '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>'
+        '<script defer src="/_vercel/insights/script.js"></script>'
+        '</body></html>\n',
         encoding="utf-8",
     )
 
