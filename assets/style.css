@@ -469,20 +469,27 @@ h1,h2,h3,h4,p,figure{margin:0}
 .cl-found{margin:0;font-size:13.5px;font-weight:600;line-height:1.4;color:var(--ink-2);min-height:1.2em}
 .cl-found.is-empty{color:var(--coral-ink)}
 
-.cl-part-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;border-bottom:2px solid var(--ink);padding:0 0 7px;margin:0 0 4px}
-.cl-part-head .cl-part-title{border-bottom:0;padding:0;margin:0;flex:1;min-width:0}
-.cl-part-spot{flex:0 0 auto;width:clamp(84px,20vw,172px);margin:0;border:1.5px solid var(--ink);border-radius:3px;overflow:hidden;box-shadow:4px 4px 0 var(--coral);background:var(--paper-hi)}
+/* Wide editorial banner spots — same 100% measure as the hero illustration */
+.cl-part-head{display:flex;flex-direction:column;align-items:stretch;gap:14px;border-bottom:2px solid var(--ink);padding:0 0 14px;margin:0 0 4px}
+.cl-part-head .cl-part-title{border-bottom:0;padding:0;margin:0;width:100%;min-width:0}
+.cl-part-spot{width:100%;max-width:1000px;margin:0;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden;box-shadow:6px 6px 0 var(--coral);background:var(--paper-hi)}
 .cl-part-spot picture,.cl-part-spot img{display:block;width:100%;height:auto}
-
-/* ---------- chapter spot illustration ---------- */
-.chapter-head.has-spot{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-@media (min-width:720px){
-  .chapter-head.has-spot{grid-template-columns:minmax(0,1fr) 236px;align-items:end;column-gap:26px}
+@media (max-width:640px){
+  .cl-part-head{gap:11px;padding:0 0 11px}
+  .cl-part-spot{box-shadow:4px 4px 0 var(--coral)}
 }
+
+/* ---------- chapter spot illustration — wide editorial banner ---------- */
+.chapter-head.has-spot{display:flex;flex-direction:column;align-items:stretch;gap:16px}
 .chapter-head-copy{min-width:0}
-.chapter-spot{margin:0;border:1.5px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--paper-hi);box-shadow:5px 5px 0 var(--ink)}
+.chapter-spot{width:100%;max-width:1000px;margin:0;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden;background:var(--paper-hi);box-shadow:6px 6px 0 var(--ink)}
 .chapter-spot picture,.chapter-spot img{display:block;width:100%;height:auto}
-.chapter-spot figcaption{padding:7px 10px 8px;border-top:1.5px solid var(--ink);font-size:12px;line-height:1.4;color:var(--ink-2);font-weight:600}
+.chapter-spot figcaption{padding:11px 16px 12px;border-top:1.5px solid var(--ink);font-size:14px;line-height:1.5;color:var(--ink-2);font-weight:600;background:var(--paper-hi)}
+@media (max-width:640px){
+  .chapter-head.has-spot{gap:12px}
+  .chapter-spot{box-shadow:4px 4px 0 var(--ink)}
+  .chapter-spot figcaption{padding:9px 13px 10px;font-size:13px}
+}
 
 /* ---------- Korean phrase Copy button ---------- */
 .kr-phrase-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
