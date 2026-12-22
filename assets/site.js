@@ -1,7 +1,20 @@
 /* “Let’s Eat Sometime” Means Goodbye — QR Companion site
-   Interactive parts: the 50-rule checklist (localStorage) and the sample-chapter tabs. */
+   Interactive parts: the 50-rule checklist (localStorage) with level badge,
+   part filters + live search; Korean-phrase Copy buttons with a toast; and the
+   sample-chapter tabs. */
 (function(){
   'use strict';
+
+  /* ══════════════ shared toast ══════════════ */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    if(!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-on');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('is-on'); }, 2200);
+  }
 
   /* ══════════════ 50-rule checklist ══════════════ */
   var CLKEY = 'lets-eat-checklist-v1';
@@ -13,6 +26,9 @@
     var msgEl   = document.getElementById('clMsg');
     var barEl   = document.getElementById('clBar');
     var resetEl = document.getElementById('clReset');
+    var levelEl = document.getElementById('clLevel');
+    var nextEl  = document.getElementById('clLevelNext');
+    var meterEl = document.querySelector('.cl-meter');
     var TOTAL = inputs.length || 50;
 
     var MESSAGES = [
@@ -24,12 +40,27 @@
       [50, 'Certified Korean insider — all 50 lived through. 수고하셨어요!']
     ];
 
+    /* Korean level badge: 0–10 Tourist · 11–25 Seoul Explorer · 26–40 Local Friend · 41–50 Honorary Korean */
+    var LEVELS = [
+      { max: 10, name: '🧳 Tourist', short: 'Seoul Explorer' },
+      { max: 25, name: '🧭 Seoul Explorer', short: 'Local Friend' },
+      { max: 40, name: '☕ Local Friend', short: 'Honorary Korean' },
+      { max: 50, name: '🏆 Honorary Korean', short: '' }
+    ];
+
     function messageFor(n) {
       var msg = MESSAGES[0][1];
       for (var i = 0; i < MESSAGES.length; i++) {
         if (n >= MESSAGES[i][0]) msg = MESSAGES[i][1];
       }
       return msg;
+    }
+
+    function levelFor(n) {
+      for (var i = 0; i < LEVELS.length; i++) {
+        if (n <= LEVELS[i].max) return { idx: i, cur: LEVELS[i] };
+      }
+      return { idx: LEVELS.length - 1, cur: LEVELS[LEVELS.length - 1] };
     }
 
     function load() {
@@ -59,6 +90,17 @@
       if (fillEl) fillEl.style.width = (TOTAL ? (n / TOTAL * 100) : 0) + '%';
       if (barEl) barEl.setAttribute('aria-valuenow', String(n));
       if (msgEl) msgEl.textContent = messageFor(n);
+      var lv = levelFor(n);
+      if (meterEl) meterEl.setAttribute('data-level', String(lv.idx));
+      if (levelEl) levelEl.textContent = lv.cur.name;
+      if (nextEl) {
+        if (lv.cur.short) {
+          var need = lv.cur.max + 1 - n;
+          nextEl.textContent = need + (need === 1 ? ' more rule to reach ' : ' more rules to reach ') + lv.cur.short;
+        } else {
+          nextEl.textContent = n >= 50 ? 'Top level unlocked — 수고하셨어요!' : 'Almost there — ' + (50 - n) + ' more to 50/50.';
+        }
+      }
     }
 
     // restore saved ticks
@@ -92,13 +134,100 @@
         update();
       });
     }
+
+    /* ---------- part chips + live search ---------- */
+    var chipsEl  = document.getElementById('clChips');
+    var searchEl = document.getElementById('clSearch');
+    var foundEl  = document.getElementById('clFound');
+    var clParts  = Array.prototype.slice.call(list.querySelectorAll('.cl-part'));
+    var activePart = 'all';
+
+    function applyClFilter() {
+      var q = searchEl ? searchEl.value.trim().toLowerCase() : '';
+      var shown = 0;
+      clParts.forEach(function (part) {
+        var pno = part.getAttribute('data-part') || '';
+        var partOk = activePart === 'all' || activePart === pno;
+        var items = Array.prototype.slice.call(part.querySelectorAll('.cl-item'));
+        var visible = 0;
+        items.forEach(function (item) {
+          var txt = (item.textContent || '').toLowerCase();
+          var hit = partOk && (!q || txt.indexOf(q) !== -1);
+          item.hidden = !hit;
+          if (hit) { visible++; shown++; }
+        });
+        part.hidden = visible === 0;
+      });
+      if (foundEl) {
+        if (!q && activePart === 'all') {
+          foundEl.textContent = '';
+          foundEl.classList.remove('is-empty');
+        } else if (shown === 0) {
+          foundEl.textContent = 'No rule matches' + (q ? ' “' + q + '”' : '') + ' — try another word or tap All.';
+          foundEl.classList.add('is-empty');
+        } else {
+          foundEl.textContent = shown + (shown === 1 ? ' rule' : ' rules') + ' shown'
+            + (q ? ' for “' + q + '”' : '') + ' · your ticks are still saved.';
+          foundEl.classList.remove('is-empty');
+        }
+      }
+    }
+
+    if (chipsEl) {
+      chipsEl.addEventListener('click', function (e) {
+        var chip = e.target.closest ? e.target.closest('.cl-chip') : null;
+        if (!chip) return;
+        activePart = chip.getAttribute('data-part') || 'all';
+        Array.prototype.slice.call(chipsEl.querySelectorAll('.cl-chip')).forEach(function (c) {
+          var on = c === chip;
+          c.classList.toggle('is-on', on);
+          c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        applyClFilter();
+      });
+    }
+    if (searchEl) {
+      searchEl.addEventListener('input', applyClFilter);
+      searchEl.addEventListener('search', applyClFilter);
+    }
+    applyClFilter();
   }
+
+  /* ══════════════ Korean phrase Copy buttons ══════════════ */
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.kr-copy') : null;
+    if (!btn) return;
+    var text = btn.getAttribute('data-copy') || '';
+    var label = btn.getAttribute('data-label') || 'Copy';
+    function done() {
+      btn.textContent = 'Copied!';
+      btn.classList.add('is-done');
+      showToast('Copied! ' + text);
+      setTimeout(function () { btn.textContent = label; btn.classList.remove('is-done'); }, 1800);
+    }
+    function fail() { showToast('Press and hold the phrase to copy it.'); }
+    function fallback() { if (legacyCopy(text)) done(); else fail(); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  });
 
   /* ══════════════ sample-chapter tabs ══════════════ */
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs .tab'));
   var panels = Array.prototype.slice.call(document.querySelectorAll('.chapters .chapter'));
   if (tabs.length && panels.length) {
-    function selectTab(tab, focus) {
+    var selectTab = function (tab, focus) {
       tabs.forEach(function (t) {
         var on = t === tab;
         t.setAttribute('aria-selected', on ? 'true' : 'false');
@@ -108,7 +237,7 @@
         p.hidden = ('tab-' + p.id.replace('panel-', '')) !== tab.id;
       });
       if (focus) tab.focus();
-    }
+    };
 
     tabs.forEach(function (tab, idx) {
       tab.addEventListener('click', function () { selectTab(tab, false); });

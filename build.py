@@ -36,6 +36,32 @@ SITE_URL = "https://lets-eat-sometime.vercel.app/"
 KINDLE_URL = "https://www.amazon.com/dp/B0HWWM6YM4"
 PAPER_URL = "https://www.amazon.com/dp/B0HWYZDF8V"
 
+# Editorial spot illustrations (assets/illustrations/*.jpg|webp) — flat, cream/navy/coral/green
+PART_CHIPS = {
+    1: "Food & Drink",
+    2: "Cafés & Delivery",
+    3: "Talk Like a Korean",
+    4: "City & Transit",
+    5: "Work & Money",
+    6: "Quirks & Luck",
+}
+PART_SPOTS = {
+    2: ("assets/illustrations/spot-cafe", 760, 475,
+        "Editorial illustration: an iced Americano and an open laptop on a café table beside a snowy window."),
+    4: ("assets/illustrations/spot-pink-seat", 760, 498,
+        "Editorial illustration: a pink pregnancy-care seat left empty on a busy Seoul subway train."),
+    6: ("assets/illustrations/spot-exam-day", 760, 507,
+        "Editorial illustration: a bowl of steaming seaweed soup, golden yeot taffy, a pencil and an answer sheet on a cream table."),
+}
+CHAPTER_SPOTS = {
+    28: ("assets/illustrations/spot-pink-seat", 760, 498,
+         "Editorial illustration: a pink pregnancy-care seat left empty on a busy Seoul subway train.",
+         "Rule #28 — the pink seat stays empty, even at rush hour."),
+    46: ("assets/illustrations/spot-exam-day", 760, 507,
+         "Editorial illustration: a bowl of steaming seaweed soup, golden yeot taffy, a pencil and an answer sheet on a cream table.",
+         "Rule #46 — no seaweed soup before the exam; sticky yeot helps you pass."),
+}
+
 
 def esc(s: str) -> str:
     return html.escape(s, quote=True)
@@ -155,9 +181,13 @@ def render_phrase_table(table_block: str) -> str:
         if len(cells) < 4:
             continue
         hangul, roman, lit, real = cells[0], cells[1], cells[2], cells[3]
+        copy_text = f"{hangul} ({roman})"
         cards.append(
             '<div class="kr-phrase">'
+            '<div class="kr-phrase-top">'
             f'<p class="kr-hangul" lang="ko">{esc(hangul)}</p>'
+            f'<button type="button" class="kr-copy" data-copy="{esc(copy_text)}" data-label="Copy" aria-label="Copy Korean phrase: {esc(copy_text)}">Copy</button>'
+            '</div>'
             f'<p class="kr-roman">{esc(roman)}</p>'
             '<dl class="kr-mean">'
             f'<div><dt>Literally</dt><dd>{md_inline(lit)}</dd></div>'
@@ -197,12 +227,32 @@ def render_chapter(txt: str, n: int, part_lookup: dict, rule_title: str) -> str:
         )
         seq += 1
     part = part_lookup.get(n, {})
+    spot = CHAPTER_SPOTS.get(n)
+    if spot:
+        base, w, h, alt, cap = spot
+        head = (
+            '<header class="chapter-head has-spot">'
+            '<div class="chapter-head-copy">'
+            f'<p class="chapter-kicker">Rule #{n:02d} · Part {part.get("num", "")} — {esc(part.get("title", ""))}</p>'
+            f'<h3 class="chapter-title">{esc(rule_title)}</h3>'
+            '</div>'
+            '<figure class="chapter-spot"><picture>'
+            f'<source srcset="{base}.webp" type="image/webp">'
+            f'<img src="{base}.jpg" width="{w}" height="{h}" alt="{esc(alt)}" loading="lazy">'
+            '</picture>'
+            f'<figcaption>{esc(cap)}</figcaption></figure>'
+            '</header>'
+        )
+    else:
+        head = (
+            '<header class="chapter-head">'
+            f'<p class="chapter-kicker">Rule #{n:02d} · Part {part.get("num", "")} — {esc(part.get("title", ""))}</p>'
+            f'<h3 class="chapter-title">{esc(rule_title)}</h3>'
+            '</header>'
+        )
     return (
         f'<article class="chapter" id="panel-{n}" role="tabpanel" aria-labelledby="tab-{n}" tabindex="0">'
-        '<header class="chapter-head">'
-        f'<p class="chapter-kicker">Rule #{n:02d} · Part {part.get("num", "")} — {esc(part.get("title", ""))}</p>'
-        f'<h3 class="chapter-title">{esc(rule_title)}</h3>'
-        '</header>'
+        + head
         + "\n".join(body_parts)
         + "</article>"
     )
@@ -234,21 +284,95 @@ def build_checklist(parts, infos, titles) -> str:
                 '</li>'
             )
         sub = f'<span class="clp-s">{esc(p["sub"])}</span>' if p["sub"] else ""
+        spot = PART_SPOTS.get(p["num"])
+        spot_html = ""
+        if spot:
+            base, w, h, alt = spot
+            spot_html = (
+                '<figure class="cl-part-spot"><picture>'
+                f'<source srcset="{base}.webp" type="image/webp">'
+                f'<img src="{base}.jpg" width="{w}" height="{h}" alt="{esc(alt)}" loading="lazy">'
+                '</picture></figure>'
+            )
         out.append(
-            f'<section class="cl-part" aria-labelledby="clp-{p["num"]}">'
+            f'<section class="cl-part" data-part="{p["num"]}" data-part-label="{esc(PART_CHIPS.get(p["num"], p["title"]))}" aria-labelledby="clp-{p["num"]}">'
+            '<div class="cl-part-head">'
             f'<h3 class="cl-part-title" id="clp-{p["num"]}">'
             f'<span class="clp-n">Part {p["num"]}</span>'
             f'<span class="clp-t">{esc(p["title"])}</span>{sub}'
             '</h3>'
+            + spot_html +
+            '</div>'
             '<ul class="cl-items">' + "".join(items) + '</ul>'
             '</section>'
         )
     return "\n".join(out)
 
 
+def build_chips(parts) -> str:
+    chips = ['<button type="button" class="cl-chip is-on" data-part="all" aria-pressed="true">All · 50</button>']
+    for p in parts:
+        label = PART_CHIPS.get(p["num"], p["title"])
+        chips.append(
+            f'<button type="button" class="cl-chip" data-part="{p["num"]}" aria-pressed="false">'
+            f'{p["num"]} · {esc(label)}</button>'
+        )
+    return "".join(chips)
+
+
 # ----------------------------------------------------------------------------
 # 4. Quiz: take the mini-app's script and patch it into a site-ready quiz.js
 # ----------------------------------------------------------------------------
+RESULT_MORE_JS = r'''  /* ---------- result-screen book promo (added for the QR site) ---------- */
+  var MORE_BOOKS = [
+    { img: 'assets/books/ai-for-seniors.jpg', w: 400, h: 600,
+      alt: 'Book cover: AI for Seniors Made Easy (Large Print)',
+      title: 'AI for Seniors Made Easy', price: 'Kindle $9.99 · Paperback $16.99',
+      url: 'https://www.amazon.com/dp/B0HX2TK5V9?utm_source=lets_eat&utm_medium=quiz_result&utm_campaign=more_books_ai_seniors' },
+    { img: 'assets/books/did-we-really-1960s.jpg', w: 400, h: 600,
+      alt: 'Book cover: Did We Really Do That?! — The 1960s (Large Print)',
+      title: 'Did We Really Do That?! — The 1960s', price: 'Kindle $4.99 · Paperback $12.99',
+      url: 'https://www.amazon.com/dp/B0HX3JWT6Y?utm_source=lets_eat&utm_medium=quiz_result&utm_campaign=more_books_1960s' },
+    { img: 'assets/books/kpop-inc.jpg', w: 400, h: 320,
+      alt: 'Book cover: Soft Power Case Study : K-POP INC.',
+      title: 'Soft Power Case Study : K-POP INC.', price: 'Kindle $4.99 · Paperback $9.99',
+      url: 'https://www.amazon.com/dp/B0FR4BPQ6M?utm_source=lets_eat&utm_medium=quiz_result&utm_campaign=more_books_kpop' }
+  ];
+  function resultMoreStrip(){
+    var t = STR[state.lang];
+    return '<div class="kq-more-strip">'
+      + '<p class="kq-more-strip-t">' + esc(t.moreCta) + '</p>'
+      + '<a class="kq-more-strip-btn" href="#more-books">' + esc(t.moreAllBtn) + ' <span aria-hidden="true">↓</span></a>'
+      + '</div>';
+  }
+  function resultMoreHTML(){
+    var t = STR[state.lang];
+    var cards = '';
+    for(var i = 0; i < MORE_BOOKS.length; i++){
+      var b = MORE_BOOKS[i];
+      cards += '<li><a class="kq-book" href="' + b.url + '" target="_blank" rel="noopener">'
+        + '<img src="' + b.img + '" alt="' + esc(b.alt) + '" loading="lazy" width="' + b.w + '" height="' + b.h + '">'
+        + '<span class="kq-book-t"><b>' + esc(b.title) + '</b><em>' + esc(b.price) + '</em></span>'
+        + '<span class="kq-book-go" aria-hidden="true">Amazon ↗</span>'
+        + '</a></li>';
+    }
+    return '<section class="kq-more" aria-labelledby="kqMoreTitle">'
+      + '<p class="kq-more-kicker">' + esc(t.moreKicker) + '</p>'
+      + '<h3 class="kq-more-title" id="kqMoreTitle">' + esc(t.moreCta) + '</h3>'
+      + '<ul class="kq-books">' + cards + '</ul>'
+      + '<div class="kq-more-actions">'
+      +   '<a class="kq-more-btn" href="#more-books">' + esc(t.moreAllBtn) + ' <span aria-hidden="true">↓</span></a>'
+      + '</div>'
+      + '<div class="kq-fp">'
+      +   '<div><p class="kq-fp-k">' + esc(t.fpTitle) + '</p>'
+      +   '<p class="kq-fp-t">' + esc(t.fpLine) + '</p></div>'
+      +   '<a class="kq-fp-go" href="https://levenspiel-esp.vercel.app/?utm_source=lets_eat&amp;utm_medium=quiz_result&amp;utm_campaign=family_pass" target="_blank" rel="noopener">' + esc(t.fpBtn) + '</a>'
+      + '</div>'
+      + '</section>';
+  }
+'''
+
+
 def build_quiz_js() -> str:
     app = QUIZ_APP.read_text(encoding="utf-8")
     script = app.rsplit("<script>", 1)[1].split("</script>", 1)[0].strip("\n")
@@ -281,19 +405,41 @@ def build_quiz_js() -> str:
     # share-card strings (EN)
     sub("      again: 'Play again'\n    },",
         "      again: 'Play again',\n"
-        "      shareKicker: 'Share your result',\n"
-        "      shareBtn: 'Copy my result card',\n"
+        "      shareKicker: 'Share my score',\n"
+        "      shareBtn: 'Share my score — copy text & link',\n"
         "      shareDone: 'Copied — paste it on X, Instagram or KakaoTalk.',\n"
-        "      shareFail: 'Press and hold the card above to copy it.'\n"
+        "      shareFail: 'Press and hold the card above to copy it.',\n"
+        "      moreKicker: 'More books by Levenspiel ESP',\n"
+        "      moreCta: 'Loved the quiz? Explore more books by Levenspiel ESP',\n"
+        "      moreAllBtn: 'See all books & details',\n"
+        "      fpTitle: 'Levenspiel Family Pass',\n"
+        "      fpLine: 'One Question Sunday & all books in one hub',\n"
+        "      fpBtn: 'Open the Family Pass →'\n"
         "    },")
     # share-card strings (KO)
     sub("      again: '다시 풀기'\n    }",
         "      again: '다시 풀기',\n"
-        "      shareKicker: '결과 공유하기',\n"
-        "      shareBtn: '내 결과 카드 복사하기',\n"
+        "      shareKicker: '내 점수 공유하기',\n"
+        "      shareBtn: '공유하기 — 텍스트·링크 복사',\n"
         "      shareDone: '복사됐어요 — X, 인스타그램, 카카오톡에 붙여 넣으세요.',\n"
-        "      shareFail: '위 카드를 길게 눌러 복사해 주세요.'\n"
+        "      shareFail: '위 카드를 길게 눌러 복사해 주세요.',\n"
+        "      moreKicker: 'Levenspiel ESP의 다른 책',\n"
+        "      moreCta: '퀴즈, 재미있으셨나요? Levenspiel ESP의 다른 책도 둘러보세요',\n"
+        "      moreAllBtn: '전체 책 보기',\n"
+        "      fpTitle: 'Levenspiel Family Pass',\n"
+        "      fpLine: '원 퀘스천 선데이 & 모든 책을 한곳에',\n"
+        "      fpBtn: '패밀리 패스 열기 →'\n"
         "    }")
+
+    # result screen: More Books by Levenspiel ESP + Family Pass promo right after the score
+    sub(
+        "  function screenResultHTML(){",
+        RESULT_MORE_JS + "\n  function screenResultHTML(){"
+    )
+    sub(
+        "      + bestLine\n      + '<section class=\"book\">'",
+        "      + bestLine\n      + resultMoreStrip()\n      + '<section class=\"book\">'"
+    )
 
     # result screen: add share card after result-actions
     sub(
@@ -310,6 +456,16 @@ def build_quiz_js() -> str:
         "      +   '<button type=\"button\" class=\"btn btn-share\" id=\"shareBtn\"><span>' + esc(t.shareBtn) + '</span></button>'\n"
         "      +   '<p class=\"share-done\" id=\"shareDone\" role=\"status\" aria-live=\"polite\"></p>'\n"
         "      + '</div>'\n"
+        "      + '</section>';"
+    )
+    # result screen: full More Books cards + Family Pass banner right below the share box
+    sub(
+        "      +   '<p class=\"share-done\" id=\"shareDone\" role=\"status\" aria-live=\"polite\"></p>'\n"
+        "      + '</div>'\n"
+        "      + '</section>';",
+        "      +   '<p class=\"share-done\" id=\"shareDone\" role=\"status\" aria-live=\"polite\"></p>'\n"
+        "      + '</div>'\n"
+        "      + resultMoreHTML()\n"
         "      + '</section>';"
     )
 
@@ -457,6 +613,14 @@ PAGE = r"""<!doctype html>
       </div>
     </div>
 
+    <figure class="hero-art">
+      <picture>
+        <source srcset="assets/illustrations/hero-elevator.webp" type="image/webp">
+        <img src="assets/illustrations/hero-elevator.jpg" width="1168" height="752" alt="Editorial illustration: two colleagues shake hands goodbye outside a Seoul office elevator, a steaming rice-bowl speech bubble between them, and a table with soju, kimchi and stew in the foreground." fetchpriority="high">
+      </picture>
+      <figcaption><span class="hero-art-k">Seoul, 6:12 p.m.</span> “Let’s eat sometime!” is a warm goodbye, not a dinner date — the rice bowl is a promise, the calendar stays in your pocket.</figcaption>
+    </figure>
+
     <nav class="jump" aria-label="What’s on this page">
       <a class="jump-card" href="#quiz">
         <span class="jump-n">01</span>
@@ -512,7 +676,24 @@ PAGE = r"""<!doctype html>
         <button type="button" class="cl-reset" id="clReset">Clear all</button>
       </div>
       <div class="cl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0" aria-label="Rules you’ve lived through" id="clBar"><span class="cl-fill" id="clFill"></span></div>
+      <div class="cl-level-row">
+        <span class="cl-level-k">Your Korean level</span>
+        <span class="cl-level-v" id="clLevel">🧳 Tourist</span>
+        <span class="cl-level-next" id="clLevelNext">11 more rules to reach Seoul Explorer</span>
+      </div>
       <p class="cl-msg" id="clMsg" role="status" aria-live="polite">Tick your first rule to begin.</p>
+    </div>
+
+    <div class="cl-tools">
+      <label class="cl-search">
+        <span class="sr">Search the 50 rules</span>
+        <svg class="cl-search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <input type="search" id="clSearch" placeholder="Search 50 rules — soju, café, KakaoTalk…" autocomplete="off">
+      </label>
+      <div class="cl-chips" id="clChips" role="group" aria-label="Filter rules by part">
+@@CLCHIPS@@
+      </div>
+      <p class="cl-found" id="clFound" role="status" aria-live="polite"></p>
     </div>
 
     <div class="cl-list" id="clList">
@@ -553,7 +734,7 @@ PAGE = r"""<!doctype html>
   <div class="wrap">
     <p class="kicker">From the same author</p>
     <h2 id="mb-title">More books by Levenspiel ESP</h2>
-    <p class="sec-deck">Practical, large-print and family-friendly reads from the same author — each one with its own free companion site.</p>
+    <p class="sec-deck">Practical, large-print and family-friendly reads from the same author — each one with its own free companion site or magazine.</p>
 
     <div class="bookgrid">
       <article class="bookcard">
@@ -564,8 +745,8 @@ PAGE = r"""<!doctype html>
           <p class="bookhook">A Step-by-Step Guide to Using AI Assistants Safely for Everyday Tasks, Travel, Recipes &amp; Spotting Scams</p>
           <p class="bookprice">Kindle <b>$9.99</b> · Paperback <b>$16.99</b></p>
           <div class="bookbtns">
-            <a class="bbtn" href="https://www.amazon.com/dp/B0HX2TK5V9" target="_blank" rel="noopener">Kindle $9.99 ↗</a>
-            <a class="bbtn alt" href="https://www.amazon.com/dp/B0HX47GKMR" target="_blank" rel="noopener">Paperback $16.99 ↗</a>
+            <a class="bbtn" href="https://www.amazon.com/dp/B0HX2TK5V9?utm_source=lets_eat&amp;utm_medium=book_card&amp;utm_campaign=more_books_ai_seniors" target="_blank" rel="noopener">Kindle $9.99 ↗</a>
+            <a class="bbtn alt" href="https://www.amazon.com/dp/B0HX47GKMR?utm_source=lets_eat&amp;utm_medium=book_card&amp;utm_campaign=more_books_ai_seniors" target="_blank" rel="noopener">Paperback $16.99 ↗</a>
             <a class="bbtn site" href="https://ai-for-seniors-made-easy.vercel.app/?utm_source=lets_eat&amp;utm_medium=site&amp;utm_campaign=cross_promo" target="_blank" rel="noopener">Free companion site ↗</a>
           </div>
         </div>
@@ -578,9 +759,23 @@ PAGE = r"""<!doctype html>
           <p class="bookhook">300+ nostalgic trivia questions, odd facts &amp; family conversation starters — with real 1960s photo-news behind QR codes.</p>
           <p class="bookprice">Kindle <b>$4.99</b> · Paperback <b>$12.99</b></p>
           <div class="bookbtns">
-            <a class="bbtn" href="https://www.amazon.com/dp/B0HX3JWT6Y" target="_blank" rel="noopener">Kindle $4.99 ↗</a>
-            <a class="bbtn alt" href="https://www.amazon.com/dp/B0HX3K3RJ7" target="_blank" rel="noopener">Paperback $12.99 ↗</a>
+            <a class="bbtn" href="https://www.amazon.com/dp/B0HX3JWT6Y?utm_source=lets_eat&amp;utm_medium=book_card&amp;utm_campaign=more_books_1960s" target="_blank" rel="noopener">Kindle $4.99 ↗</a>
+            <a class="bbtn alt" href="https://www.amazon.com/dp/B0HX3K3RJ7?utm_source=lets_eat&amp;utm_medium=book_card&amp;utm_campaign=more_books_1960s" target="_blank" rel="noopener">Paperback $12.99 ↗</a>
             <a class="bbtn site" href="https://did-we-really-1960s.vercel.app/?utm_source=lets_eat&amp;utm_medium=site&amp;utm_campaign=cross_promo" target="_blank" rel="noopener">Free QR Photo-News site ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="bookcard wide">
+        <div class="bookcover"><img src="assets/books/kpop-inc.jpg" alt="Book cover: Soft Power Case Study : K-POP INC." loading="lazy" width="400" height="320"></div>
+        <div class="bookbody">
+          <p class="booktag">K-Culture · Soft Power Case Study</p>
+          <h3>Soft Power Case Study : K-POP INC.</h3>
+          <p class="bookhook">How Korea turned pop into diplomatic and economic gravity — from BoA’s 2001 Oricon debut to the 2026 stadium economy.</p>
+          <p class="bookprice">Kindle <b>$4.99</b> · Paperback <b>$9.99</b></p>
+          <div class="bookbtns">
+            <a class="bbtn" href="https://www.amazon.com/dp/B0FR4BPQ6M?utm_source=lets_eat&amp;utm_medium=book_card&amp;utm_campaign=more_books_kpop" target="_blank" rel="noopener">Kindle $4.99 ↗</a>
+            <a class="bbtn alt" href="https://www.amazon.com/dp/B0FR9HGSWJ?utm_source=lets_eat&amp;utm_medium=book_card&amp;utm_campaign=more_books_kpop" target="_blank" rel="noopener">Paperback $9.99 ↗</a>
+            <a class="bbtn site" href="https://levenspiel17.github.io/kpop-inc-daily/?utm_source=lets_eat&amp;utm_medium=site&amp;utm_campaign=cross_promo" target="_blank" rel="noopener">Read K-POP INC. DAILY ↗</a>
           </div>
         </div>
       </article>
@@ -593,19 +788,19 @@ PAGE = r"""<!doctype html>
           <span class="ab-title">“Let’s Eat Sometime” Means Goodbye</span> <span class="ab-this">You’re reading this one!</span>
           <!-- PROMO · delete the next <span class="ab-free"> after Dec 24, 2026 16:59 KST -->
           <span class="ab-free">🎁 FREE on Kindle Dec 21–23</span>
-          <span class="ab-links"><a href="https://www.amazon.com/dp/B0HWWM6YM4" target="_blank" rel="noopener">Kindle $4.99</a> · <a href="https://www.amazon.com/dp/B0HWYZDF8V" target="_blank" rel="noopener">Paperback $12.99</a></span>
+          <span class="ab-links"><a href="https://www.amazon.com/dp/B0HWWM6YM4?utm_source=lets_eat&amp;utm_medium=all_books&amp;utm_campaign=lets_eat_book" target="_blank" rel="noopener">Kindle $4.99</a> · <a href="https://www.amazon.com/dp/B0HWYZDF8V?utm_source=lets_eat&amp;utm_medium=all_books&amp;utm_campaign=lets_eat_book" target="_blank" rel="noopener">Paperback $12.99</a></span>
         </li>
         <li>
           <span class="ab-title">AI for Seniors Made Easy (Large Print)</span>
-          <span class="ab-links"><a href="https://www.amazon.com/dp/B0HX2TK5V9" target="_blank" rel="noopener">Kindle $9.99</a> · <a href="https://www.amazon.com/dp/B0HX47GKMR" target="_blank" rel="noopener">Paperback $16.99</a></span>
+          <span class="ab-links"><a href="https://www.amazon.com/dp/B0HX2TK5V9?utm_source=lets_eat&amp;utm_medium=all_books&amp;utm_campaign=more_books_ai_seniors" target="_blank" rel="noopener">Kindle $9.99</a> · <a href="https://www.amazon.com/dp/B0HX47GKMR?utm_source=lets_eat&amp;utm_medium=all_books&amp;utm_campaign=more_books_ai_seniors" target="_blank" rel="noopener">Paperback $16.99</a></span>
         </li>
         <li>
           <span class="ab-title">Did We Really Do That?! — The 1960s (Large Print)</span>
-          <span class="ab-links"><a href="https://www.amazon.com/dp/B0HX3JWT6Y" target="_blank" rel="noopener">Kindle $4.99</a> · <a href="https://www.amazon.com/dp/B0HX3K3RJ7" target="_blank" rel="noopener">Paperback $12.99</a></span>
+          <span class="ab-links"><a href="https://www.amazon.com/dp/B0HX3JWT6Y?utm_source=lets_eat&amp;utm_medium=all_books&amp;utm_campaign=more_books_1960s" target="_blank" rel="noopener">Kindle $4.99</a> · <a href="https://www.amazon.com/dp/B0HX3K3RJ7?utm_source=lets_eat&amp;utm_medium=all_books&amp;utm_campaign=more_books_1960s" target="_blank" rel="noopener">Paperback $12.99</a></span>
         </li>
         <li>
-          <span class="ab-title">K-POP Inc. : Music, Markets, and Soft Power</span>
-          <span class="ab-links"><a href="https://www.amazon.com/dp/B0FR4BPQ6M" target="_blank" rel="noopener">Kindle $4.99</a> · <a href="https://www.amazon.com/dp/B0FR9HGSWJ" target="_blank" rel="noopener">Paperback $9.99</a></span>
+          <span class="ab-title">Soft Power Case Study : K-POP INC.</span>
+          <span class="ab-links"><a href="https://www.amazon.com/dp/B0FR4BPQ6M?utm_source=lets_eat&amp;utm_medium=all_books&amp;utm_campaign=more_books_kpop" target="_blank" rel="noopener">Kindle $4.99</a> · <a href="https://www.amazon.com/dp/B0FR9HGSWJ?utm_source=lets_eat&amp;utm_medium=all_books&amp;utm_campaign=more_books_kpop" target="_blank" rel="noopener">Paperback $9.99</a> · <a href="https://levenspiel17.github.io/kpop-inc-daily/?utm_source=lets_eat&amp;utm_medium=all_books&amp;utm_campaign=cross_promo" target="_blank" rel="noopener">K-POP INC. DAILY</a></span>
         </li>
       </ul>
     </div>
@@ -634,6 +829,7 @@ PAGE = r"""<!doctype html>
   </div>
 </footer>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/site.js" defer></script>
 <script src="assets/quiz.js" defer></script>
 </body>
@@ -661,6 +857,7 @@ def main():
         PAGE.replace("@@CHECKLIST@@", checklist_html)
         .replace("@@CHAPTERS@@", chapters_html)
         .replace("@@FAMILYPASS@@", strip)
+        .replace("@@CLCHIPS@@", build_chips(parts))
     )
     (ROOT / "index.html").write_text(page, encoding="utf-8")
 

@@ -400,10 +400,16 @@
       bookCtaPb: 'Get the Paperback ($12.99)',
       coverAlt: 'Book cover: “Let’s Eat Sometime” Means Goodbye, by Levenspiel ESP',
       again: 'Play again',
-      shareKicker: 'Share your result',
-      shareBtn: 'Copy my result card',
+      shareKicker: 'Share my score',
+      shareBtn: 'Share my score — copy text & link',
       shareDone: 'Copied — paste it on X, Instagram or KakaoTalk.',
-      shareFail: 'Press and hold the card above to copy it.'
+      shareFail: 'Press and hold the card above to copy it.',
+      moreKicker: 'More books by Levenspiel ESP',
+      moreCta: 'Loved the quiz? Explore more books by Levenspiel ESP',
+      moreAllBtn: 'See all books & details',
+      fpTitle: 'Levenspiel Family Pass',
+      fpLine: 'One Question Sunday & all books in one hub',
+      fpBtn: 'Open the Family Pass →'
     },
     ko: {
       top: '한국인 불문율 퀴즈',
@@ -446,10 +452,16 @@
       bookCtaPb: '페이퍼백 보기 ($12.99)',
       coverAlt: '책 표지: “Let’s Eat Sometime” Means Goodbye (Levenspiel ESP)',
       again: '다시 풀기',
-      shareKicker: '결과 공유하기',
-      shareBtn: '내 결과 카드 복사하기',
+      shareKicker: '내 점수 공유하기',
+      shareBtn: '공유하기 — 텍스트·링크 복사',
       shareDone: '복사됐어요 — X, 인스타그램, 카카오톡에 붙여 넣으세요.',
-      shareFail: '위 카드를 길게 눌러 복사해 주세요.'
+      shareFail: '위 카드를 길게 눌러 복사해 주세요.',
+      moreKicker: 'Levenspiel ESP의 다른 책',
+      moreCta: '퀴즈, 재미있으셨나요? Levenspiel ESP의 다른 책도 둘러보세요',
+      moreAllBtn: '전체 책 보기',
+      fpTitle: 'Levenspiel Family Pass',
+      fpLine: '원 퀘스천 선데이 & 모든 책을 한곳에',
+      fpBtn: '패밀리 패스 열기 →'
     }
   };
 
@@ -655,6 +667,54 @@
       + '</section>';
   }
 
+  /* ---------- result-screen book promo (added for the QR site) ---------- */
+  var MORE_BOOKS = [
+    { img: 'assets/books/ai-for-seniors.jpg', w: 400, h: 600,
+      alt: 'Book cover: AI for Seniors Made Easy (Large Print)',
+      title: 'AI for Seniors Made Easy', price: 'Kindle $9.99 · Paperback $16.99',
+      url: 'https://www.amazon.com/dp/B0HX2TK5V9?utm_source=lets_eat&utm_medium=quiz_result&utm_campaign=more_books_ai_seniors' },
+    { img: 'assets/books/did-we-really-1960s.jpg', w: 400, h: 600,
+      alt: 'Book cover: Did We Really Do That?! — The 1960s (Large Print)',
+      title: 'Did We Really Do That?! — The 1960s', price: 'Kindle $4.99 · Paperback $12.99',
+      url: 'https://www.amazon.com/dp/B0HX3JWT6Y?utm_source=lets_eat&utm_medium=quiz_result&utm_campaign=more_books_1960s' },
+    { img: 'assets/books/kpop-inc.jpg', w: 400, h: 320,
+      alt: 'Book cover: Soft Power Case Study : K-POP INC.',
+      title: 'Soft Power Case Study : K-POP INC.', price: 'Kindle $4.99 · Paperback $9.99',
+      url: 'https://www.amazon.com/dp/B0FR4BPQ6M?utm_source=lets_eat&utm_medium=quiz_result&utm_campaign=more_books_kpop' }
+  ];
+  function resultMoreStrip(){
+    var t = STR[state.lang];
+    return '<div class="kq-more-strip">'
+      + '<p class="kq-more-strip-t">' + esc(t.moreCta) + '</p>'
+      + '<a class="kq-more-strip-btn" href="#more-books">' + esc(t.moreAllBtn) + ' <span aria-hidden="true">↓</span></a>'
+      + '</div>';
+  }
+  function resultMoreHTML(){
+    var t = STR[state.lang];
+    var cards = '';
+    for(var i = 0; i < MORE_BOOKS.length; i++){
+      var b = MORE_BOOKS[i];
+      cards += '<li><a class="kq-book" href="' + b.url + '" target="_blank" rel="noopener">'
+        + '<img src="' + b.img + '" alt="' + esc(b.alt) + '" loading="lazy" width="' + b.w + '" height="' + b.h + '">'
+        + '<span class="kq-book-t"><b>' + esc(b.title) + '</b><em>' + esc(b.price) + '</em></span>'
+        + '<span class="kq-book-go" aria-hidden="true">Amazon ↗</span>'
+        + '</a></li>';
+    }
+    return '<section class="kq-more" aria-labelledby="kqMoreTitle">'
+      + '<p class="kq-more-kicker">' + esc(t.moreKicker) + '</p>'
+      + '<h3 class="kq-more-title" id="kqMoreTitle">' + esc(t.moreCta) + '</h3>'
+      + '<ul class="kq-books">' + cards + '</ul>'
+      + '<div class="kq-more-actions">'
+      +   '<a class="kq-more-btn" href="#more-books">' + esc(t.moreAllBtn) + ' <span aria-hidden="true">↓</span></a>'
+      + '</div>'
+      + '<div class="kq-fp">'
+      +   '<div><p class="kq-fp-k">' + esc(t.fpTitle) + '</p>'
+      +   '<p class="kq-fp-t">' + esc(t.fpLine) + '</p></div>'
+      +   '<a class="kq-fp-go" href="https://levenspiel-esp.vercel.app/?utm_source=lets_eat&amp;utm_medium=quiz_result&amp;utm_campaign=family_pass" target="_blank" rel="noopener">' + esc(t.fpBtn) + '</a>'
+      + '</div>'
+      + '</section>';
+  }
+
   function screenResultHTML(){
     var L = state.lang, t = STR[L];
     var score = scoreNow();
@@ -688,6 +748,7 @@
       + '<div class="tally" role="img" aria-label="' + esc(t.tallyAria(score, N - score)) + '">' + tally + '</div>'
       + missedLine
       + bestLine
+      + resultMoreStrip()
       + '<section class="book">'
       +   '<img class="book-cover" src="assets/cover.jpg" width="1600" height="2560" alt="' + esc(t.coverAlt) + '">'
       +   '<div class="book-info">'
@@ -711,6 +772,7 @@
       +   '<button type="button" class="btn btn-share" id="shareBtn"><span>' + esc(t.shareBtn) + '</span></button>'
       +   '<p class="share-done" id="shareDone" role="status" aria-live="polite"></p>'
       + '</div>'
+      + resultMoreHTML()
       + '</section>';
   }
 

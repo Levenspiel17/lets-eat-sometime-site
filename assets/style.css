@@ -433,3 +433,105 @@ h1,h2,h3,h4,p,figure{margin:0}
 .site-foot strong{color:var(--paper-hi)}
 .site-foot a{color:var(--on-navy-label);font-weight:700}
 .site-foot .fine{font-family:var(--label);font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(250,246,236,.62);margin-top:10px}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MAGAZINE UPGRADE — hero illustration · checklist levels/filters/search ·
+   phrase Copy buttons · quiz-result book promo · wide K-POP book card
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ---------- hero editorial illustration ---------- */
+.hero-art{margin:26px 0 0;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper-hi);overflow:hidden;box-shadow:6px 6px 0 rgba(28,53,84,.12)}
+.hero-art picture,.hero-art img{display:block;width:100%;height:auto}
+.hero-art img{aspect-ratio:1168/752;object-fit:cover}
+.hero-art figcaption{padding:11px 16px 12px;border-top:1.5px solid var(--ink);font-size:14.5px;line-height:1.5;color:var(--ink);background:var(--paper-hi)}
+.hero-art-k{display:inline-block;font-family:var(--label);font-weight:600;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--coral-ink);margin-right:8px}
+
+/* ---------- checklist: Korean level badge + search/filter tools ---------- */
+.cl-level-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:2px 0 8px;padding:9px 11px;background:var(--paper);border:1.5px dashed var(--rule-2);border-radius:3px}
+.cl-level-k{font-family:var(--label);font-weight:600;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-2)}
+.cl-level-v{font-family:var(--display);font-weight:800;font-size:18px;line-height:1.2;color:var(--ink)}
+.cl-level-next{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--coral-ink);text-align:right}
+.cl-meter[data-level="3"] .cl-fill{background:var(--coral)}
+.cl-meter[data-level="3"] .cl-level-v{color:var(--coral-ink)}
+@media (max-width:520px){.cl-level-next{margin-left:0;flex-basis:100%;text-align:left}}
+
+.cl-tools{margin:0 0 16px;display:grid;gap:10px}
+.cl-search{position:relative;display:block}
+.cl-search-ic{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--ink-2);pointer-events:none}
+.cl-search input{width:100%;min-height:48px;padding:10px 14px 10px 40px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper-hi);border:1.5px solid var(--rule-2);border-radius:3px;appearance:none;-webkit-appearance:none}
+.cl-search input::placeholder{color:var(--ink-2);opacity:.85}
+.cl-search input:focus{outline:2px solid var(--coral);outline-offset:1px;border-color:var(--ink)}
+.cl-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cl-chip{appearance:none;min-height:38px;padding:7px 11px;border:1.5px solid var(--rule-2);border-radius:99px;background:var(--paper-hi);color:var(--ink);font-family:var(--label);font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;line-height:1.25;cursor:pointer;white-space:nowrap}
+.cl-chip:hover{border-color:var(--ink)}
+.cl-chip.is-on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.cl-chip:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.cl-found{margin:0;font-size:13.5px;font-weight:600;line-height:1.4;color:var(--ink-2);min-height:1.2em}
+.cl-found.is-empty{color:var(--coral-ink)}
+
+.cl-part-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;border-bottom:2px solid var(--ink);padding:0 0 7px;margin:0 0 4px}
+.cl-part-head .cl-part-title{border-bottom:0;padding:0;margin:0;flex:1;min-width:0}
+.cl-part-spot{flex:0 0 auto;width:clamp(84px,20vw,172px);margin:0;border:1.5px solid var(--ink);border-radius:3px;overflow:hidden;box-shadow:4px 4px 0 var(--coral);background:var(--paper-hi)}
+.cl-part-spot picture,.cl-part-spot img{display:block;width:100%;height:auto}
+
+/* ---------- chapter spot illustration ---------- */
+.chapter-head.has-spot{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media (min-width:720px){
+  .chapter-head.has-spot{grid-template-columns:minmax(0,1fr) 236px;align-items:end;column-gap:26px}
+}
+.chapter-head-copy{min-width:0}
+.chapter-spot{margin:0;border:1.5px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--paper-hi);box-shadow:5px 5px 0 var(--ink)}
+.chapter-spot picture,.chapter-spot img{display:block;width:100%;height:auto}
+.chapter-spot figcaption{padding:7px 10px 8px;border-top:1.5px solid var(--ink);font-size:12px;line-height:1.4;color:var(--ink-2);font-weight:600}
+
+/* ---------- Korean phrase Copy button ---------- */
+.kr-phrase-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.kr-copy{flex:0 0 auto;appearance:none;min-height:36px;padding:6px 11px;border:1.5px solid rgba(250,246,236,.55);border-radius:99px;background:transparent;color:var(--on-navy);font-family:var(--label);font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase;line-height:1.2;cursor:pointer;margin-top:4px}
+.kr-copy:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.kr-copy.is-done{background:var(--green);border-color:var(--green);color:var(--paper-hi)}
+.kr-copy:focus-visible{outline:2px solid var(--on-navy-label);outline-offset:3px}
+
+/* ---------- shared toast ---------- */
+.toast{position:fixed;left:50%;bottom:22px;z-index:120;transform:translate(-50%,18px);max-width:min(92vw,460px);padding:11px 16px;border-radius:4px;background:var(--ink);color:var(--paper);font-size:14px;font-weight:600;line-height:1.35;text-align:center;box-shadow:0 10px 28px rgba(28,53,84,.35);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- quiz result: More Books + Family Pass promo ---------- */
+.kq .kq-more-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin:16px 0 0;padding:10px 12px;border:1.5px solid var(--ink);border-radius:3px;background:var(--paper-hi)}
+.kq .kq-more-strip-t{margin:0;font-family:var(--display);font-weight:800;font-size:16px;line-height:1.25;color:var(--ink);flex:1;min-width:180px}
+.kq .kq-more-strip-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 13px;background:var(--coral);color:var(--paper-hi);border:1.5px solid var(--coral);border-radius:2px;font-family:var(--sans);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.kq .kq-more-strip-btn:hover{filter:brightness(1.06)}
+
+.kq .kq-more{margin:26px 0 0;padding:16px 16px 14px;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper-hi);box-shadow:5px 5px 0 var(--coral)}
+.kq .kq-more-kicker{font-family:var(--label);font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--coral-ink);margin:0 0 4px}
+.kq .kq-more-title{font-family:var(--display);font-weight:800;font-size:21px;line-height:1.18;letter-spacing:-.005em;margin:0 0 12px;color:var(--ink);text-wrap:balance}
+.kq .kq-books{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.kq .kq-book{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:10px;padding:7px 10px 7px 7px;border:1px solid var(--rule-2);border-radius:3px;background:var(--paper);text-decoration:none;color:var(--ink)}
+.kq .kq-book:hover{border-color:var(--ink);background:var(--paper-hi)}
+.kq .kq-book img{display:block;width:100%;height:auto;max-height:54px;object-fit:cover;border:1px solid var(--rule);border-radius:2px;background:#fff}
+.kq .kq-book-t{min-width:0;display:block}
+.kq .kq-book-t b{display:block;font-family:var(--display);font-weight:800;font-size:14.5px;line-height:1.2;color:var(--ink)}
+.kq .kq-book-t em{display:block;font-style:normal;font-family:var(--label);font-weight:600;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);margin-top:2px}
+.kq .kq-book-go{font-family:var(--label);font-weight:600;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--coral-ink);white-space:nowrap}
+.kq .kq-more-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.kq .kq-more-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 16px;background:var(--coral);color:var(--paper-hi);border:1.5px solid var(--coral);border-radius:2px;font-weight:700;font-size:14.5px;text-decoration:none;box-shadow:0 2px 0 var(--btn-shadow)}
+.kq .kq-more-btn:hover{filter:brightness(1.05)}
+.kq .kq-fp{border:2px solid var(--ink);border-left:8px solid var(--coral);border-radius:3px;background:var(--paper);padding:10px 12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.kq .kq-fp-k{display:block;font-family:var(--label);font-weight:600;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--coral-ink);margin:0 0 1px}
+.kq .kq-fp-t{margin:0;font-family:var(--display);font-weight:800;font-size:15px;line-height:1.2;color:var(--ink)}
+.kq .kq-fp-go{display:inline-block;background:var(--ink);color:var(--paper);border-radius:2px;padding:8px 12px;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}
+.kq .kq-fp-go:hover{background:var(--coral)}
+
+/* ---------- More books: wide K-POP card (landscape cover) ---------- */
+@media (min-width:820px){
+  .bookcard.wide{grid-column:1/-1;grid-template-columns:216px minmax(0,1fr);gap:20px;align-items:center}
+  .bookcard.wide .bookcover img{box-shadow:6px 6px 0 var(--ink)}
+}
+@media (max-width:430px){
+  .bookcard.wide{grid-template-columns:minmax(0,1fr);gap:12px}
+  .bookcard.wide .bookcover{max-width:230px}
+}
+
+@media (max-width:520px){
+  .cl-chips{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .cl-chip{flex:0 0 auto;min-height:40px}
+}
