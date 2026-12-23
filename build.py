@@ -813,6 +813,17 @@ PAGE = r"""<!doctype html>
         <p>Point a phone camera at the code — or share <strong>lets-eat-sometime.vercel.app</strong> — to bring a friend straight to the quiz and the 50-rule checklist.</p>
       </div>
     </div>
+
+    <!-- ══ HONEST REVIEW ASK · links to the Amazon review form for this book (Kindle ASIN).
+         No star rating, no incentive, no popup. ══ -->
+    <aside class="review-ask" id="review" aria-labelledby="rv-title">
+      <div class="rv-copy">
+        <p class="kicker">Thank you for reading</p>
+        <h3 id="rv-title">Enjoyed the book?</h3>
+        <p class="rv-text">A quick, honest review on Amazon helps fellow readers discover it.</p>
+      </div>
+      <a class="cta cta-primary cta-sm" href="https://www.amazon.com/review/create-review?asin=B0HWWM6YM4" target="_blank" rel="noopener">Leave an Honest Review on Amazon <span class="cta-arrow" aria-hidden="true">↗</span></a>
+    </aside>
   </div>
 </section>
 

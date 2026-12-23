@@ -542,3 +542,12 @@ h1,h2,h3,h4,p,figure{margin:0}
   .cl-chips{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
   .cl-chip{flex:0 0 auto;min-height:40px}
 }
+
+/* ---------- honest review ask (Amazon) — added 2026-12-23 ---------- */
+.review-ask{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin:22px 0 0;padding:16px 18px;border:1.5px solid var(--ink);border-left:8px solid var(--coral);border-radius:4px;background:var(--paper-hi)}
+.review-ask .rv-copy{flex:1 1 280px;min-width:0}
+.review-ask .kicker{margin:0 0 4px}
+.review-ask h3{font-family:var(--display);font-weight:800;font-size:21px;line-height:1.2;margin:0 0 4px;color:var(--ink)}
+.review-ask .rv-text{margin:0;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.review-ask .cta{flex:0 0 auto}
+@media (max-width:520px){.review-ask .cta{width:100%}}
