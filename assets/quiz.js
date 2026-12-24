@@ -1,8 +1,5 @@
 /* “How Korean Are You?” quiz — ported from korean-culture-book/quiz-app
-   (10 questions, EN/KO, best score kept in localStorage, progress in sessionStorage).
-   PROMO note: the result-screen Kindle CTA says FREE Dec 21–23 (PST) for the
-   “Let’s Eat Sometime” Means Goodbye launch promotion; after Dec 24, 2026 KST
-   revert bookCta.en/ko to the regular $4.99 line. */
+   (10 questions, EN/KO, best score kept in localStorage, progress in sessionStorage). */
 (function(){
   'use strict';
 
@@ -396,7 +393,7 @@
       bookSub: '50 Unwritten Rules of Everyday Korea No Guidebook Will Tell You',
       bookAuthor: 'Levenspiel ESP',
       bookDesc: 'Fifty short, funny chapters decode the rules Koreans carry in their heads — The Trap, What’s Actually Happening, How to Play It, Korean Phrase, and The Fine Print. From the café laptop to the pink subway seat, every rule comes with its language, its history and the exception that bends it.',
-      bookCta: '🎁 Get it FREE on Kindle (Dec 21–23 PST)',
+      bookCta: 'Get it on Amazon Kindle ($4.99 / Free on KU)',
       bookCtaPb: 'Get the Paperback ($12.99)',
       coverAlt: 'Book cover: “Let’s Eat Sometime” Means Goodbye, by Levenspiel ESP',
       again: 'Play again',
@@ -448,7 +445,7 @@
       bookSub: '50 Unwritten Rules of Everyday Korea No Guidebook Will Tell You',
       bookAuthor: 'Levenspiel ESP',
       bookDesc: '짧고 유쾌한 50개 챕터가 한국인의 머릿속 규칙을 풀어냅니다 — 함정, 진짜 무슨 일, 실전 매뉴얼, 한국어 한마디, 세부 조항. 카페 노트북부터 지하철 분홍 좌석까지, 모든 규칙에 언어와 역사, 그리고 예외가 담겨 있어요.',
-      bookCta: '🎁 Kindle에서 무료로 받기 (12월 21–23 PST)',
+      bookCta: 'Amazon Kindle에서 보기 ($4.99)',
       bookCtaPb: '페이퍼백 보기 ($12.99)',
       coverAlt: '책 표지: “Let’s Eat Sometime” Means Goodbye (Levenspiel ESP)',
       again: '다시 풀기',

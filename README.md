@@ -8,7 +8,7 @@ Static companion site for **“Let’s Eat Sometime” Means Goodbye** — *50 U
 
 ## What is on the page
 
-1. **Hero** — cover, the Kindle FREE promo badge (Dec 21–23, 2026 PST / until Dec 24, 2026 16:59 KST), Kindle & Paperback buttons, plus a wide editorial illustration (*Seoul, 6:12 p.m.* elevator goodbye + Korean dinner-table still life).
+1. **Hero** — cover, Kindle ($4.99) & Paperback ($12.99) buttons, plus a wide editorial illustration (*Seoul, 6:12 p.m.* elevator goodbye + Korean dinner-table still life).
 2. **How Korean Are You?** — the 10-question culture quiz ported from `korean-culture-book/quiz-app` (EN / 한국어, best score in `localStorage`, result screen with a copy-to-clipboard share card, a one-line “Loved the quiz? Explore more books by Levenspiel ESP” anchor strip → `#more-books`, and right below the result: 3 Amazon book cards + Levenspiel Family Pass banner).
 3. **The 50-rule checklist** — all 50 rules in 6 parts with their one-line insider truth; ticks are saved in `localStorage` (`lets-eat-checklist-v1`) with a live “X / 50” counter, progress bar, **Korean level badge** (0–10 🧳 Tourist · 11–25 🧭 Seoul Explorer · 26–40 ☕ Local Friend · 41–50 🏆 Honorary Korean), **Part 1–6 filter chips + live search**, three spot illustrations (café · pink seat · exam day) and Clear-all.
 4. **Read three rules in full** — complete chapters Rule #1, #28, #46 from the book manuscript, as tabs, with spot illustrations on #28/#46, a **Copy** button on every Korean phrase card (clipboard + toast), plus the free 8-page sample PDF (`assets/lets-eat-sometime-sample.pdf`).
@@ -59,10 +59,11 @@ Reads:
 - `../korean-culture-book/quiz-app/index.html` — quiz data & logic
 - `../levenspiel-esp-hub/embed/family-pass-strip.html` — Family Pass banner
 
-## PROMO switch (Kindle FREE · Dec 21–23, 2026 PST ⇒ until Dec 24, 2026 16:59 KST)
+## PROMO switch (ended)
 
-After the promotion ends, remove/revert these `PROMO`-marked spots:
-
-- `index.html` — `promo-badge` line, primary hero button label (“🎁 Get it FREE on Kindle” → “Kindle · $4.99”), the `<span class="ab-free">` tag in the all-books list
-- `assets/quiz.js` — result-screen `bookCta` (en/ko) strings
-- `build.py` — the same strings in the page template (so a rebuild keeps the change)
+The Kindle FREE promotion (Dec 21–23, 2026 PST) ended on Dec 24, 2026 16:59 KST.
+The promo badge, the “🎁 Get it FREE on Kindle” hero button label (now “Kindle · $4.99”),
+the `<span class="ab-free">` all-books tag and the quiz result-screen `bookCta` (en/ko,
+now the regular $4.99 line) were removed from `build.py`, `index.html` and
+`assets/quiz.js`. The unused `.promo-badge` / `.ab-free` CSS rules and `.strike`
+class stay in `assets/style.css`.

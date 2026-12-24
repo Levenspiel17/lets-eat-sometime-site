@@ -396,12 +396,6 @@ def build_quiz_js() -> str:
     # cover path on the result screen
     sub('src="cover.jpg"', 'src="assets/cover.jpg"')
 
-    # PROMO — Kindle FREE promotion Dec 21–23, 2026 (PST) = until Dec 24, 2026 16:59 KST
-    sub("bookCta: 'Get it on Amazon Kindle ($4.99 / Free on KU)',",
-        "bookCta: '🎁 Get it FREE on Kindle (Dec 21–23 PST)',")
-    sub("bookCta: 'Amazon Kindle에서 보기 ($4.99)',",
-        "bookCta: '🎁 Kindle에서 무료로 받기 (12월 21–23 PST)',")
-
     # share-card strings (EN)
     sub("      again: 'Play again'\n    },",
         "      again: 'Play again',\n"
@@ -516,10 +510,7 @@ def build_quiz_js() -> str:
 
     header = (
         "/* “How Korean Are You?” quiz — ported from korean-culture-book/quiz-app\n"
-        "   (10 questions, EN/KO, best score kept in localStorage, progress in sessionStorage).\n"
-        "   PROMO note: the result-screen Kindle CTA says FREE Dec 21–23 (PST) for the\n"
-        "   “Let’s Eat Sometime” Means Goodbye launch promotion; after Dec 24, 2026 KST\n"
-        "   revert bookCta.en/ko to the regular $4.99 line. */\n"
+        "   (10 questions, EN/KO, best score kept in localStorage, progress in sessionStorage). */\n"
     )
     return header + script.strip() + "\n"
 
@@ -545,7 +536,7 @@ PAGE = r"""<!doctype html>
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FAF6EC">
 <title>“Let’s Eat Sometime” Means Goodbye — QR Companion: Quiz, 50-Rule Checklist &amp; Free Chapters</title>
-<meta name="description" content="The QR companion to “Let’s Eat Sometime” Means Goodbye (Levenspiel ESP): take the “How Korean Are You?” quiz, tick off the 50 unwritten rules of everyday Korea, and read three complete chapters free. 🎁 FREE on Kindle Dec 21–23 (PST).">
+<meta name="description" content="The QR companion to “Let’s Eat Sometime” Means Goodbye (Levenspiel ESP): take the “How Korean Are You?” quiz, tick off the 50 unwritten rules of everyday Korea, and read three complete chapters free.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://lets-eat-sometime.vercel.app/">
 <meta property="og:type" content="website">
@@ -591,18 +582,13 @@ PAGE = r"""<!doctype html>
         <h1 id="page-title">“Let’s Eat Sometime” <em>Means Goodbye</em></h1>
         <p class="hero-sub">50 Unwritten Rules of Everyday Korea No Guidebook Will Tell You</p>
 
-        <!-- ══ PROMO · 《"Let's Eat Sometime" Means Goodbye》 Kindle FREE promotion · Dec 21–23, 2026 (PST) = until Dec 24, 2026 16:59 KST.
-             After the promotion ends (Dec 24, 2026 16:59 KST): delete the .promo-badge line below, change the primary button label to "Kindle · $4.99", and revert the quiz CTA in assets/quiz.js. ══ -->
-        <p class="promo-badge"><span class="promo-gift" aria-hidden="true">🎁</span> <span>FREE on Kindle Dec 21–23 (PST) · Reg. $4.99</span></p>
-
         <p class="hero-lede">You’ve just finished a great meeting in Seoul. Your new Korean colleague walks you to the elevator, shakes your hand warmly and says, “Let’s eat sometime!” So you pull out your calendar — and watch the conversation politely collapse. You didn’t do anything wrong. You took a goodbye literally.</p>
 
         <div class="hero-ctas">
-          <!-- PROMO · primary button label -->
-          <a class="cta cta-primary" href="https://www.amazon.com/dp/B0HWWM6YM4" target="_blank" rel="noopener"><span>🎁 Get it FREE on Kindle</span><span class="cta-arrow" aria-hidden="true">→</span></a>
+          <a class="cta cta-primary" href="https://www.amazon.com/dp/B0HWWM6YM4" target="_blank" rel="noopener"><span>Kindle · $4.99</span><span class="cta-arrow" aria-hidden="true">→</span></a>
           <a class="cta cta-ghost" href="https://www.amazon.com/dp/B0HWYZDF8V" target="_blank" rel="noopener"><span>Paperback · $12.99</span><span class="cta-arrow" aria-hidden="true">→</span></a>
         </div>
-        <p class="hero-fine">Kindle <span class="strike">$4.99</span> <strong>FREE</strong> · Dec 21–23, 2026 (PST) &nbsp;|&nbsp; Paperback $12.99 · 130 pages</p>
+        <p class="hero-fine">Kindle $4.99 &nbsp;|&nbsp; Paperback $12.99 · 130 pages</p>
 
         <ul class="chips" aria-label="At a glance">
           <li class="hot">50 unwritten rules</li>
@@ -786,8 +772,6 @@ PAGE = r"""<!doctype html>
       <ul>
         <li>
           <span class="ab-title">“Let’s Eat Sometime” Means Goodbye</span> <span class="ab-this">You’re reading this one!</span>
-          <!-- PROMO · delete the next <span class="ab-free"> after Dec 24, 2026 16:59 KST -->
-          <span class="ab-free">🎁 FREE on Kindle Dec 21–23</span>
           <span class="ab-links"><a href="https://www.amazon.com/dp/B0HWWM6YM4?utm_source=lets_eat&amp;utm_medium=all_books&amp;utm_campaign=lets_eat_book" target="_blank" rel="noopener">Kindle $4.99</a> · <a href="https://www.amazon.com/dp/B0HWYZDF8V?utm_source=lets_eat&amp;utm_medium=all_books&amp;utm_campaign=lets_eat_book" target="_blank" rel="noopener">Paperback $12.99</a></span>
         </li>
         <li>
