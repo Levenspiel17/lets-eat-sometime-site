@@ -578,7 +578,7 @@ PAGE = r"""<!doctype html>
         <img src="assets/cover.jpg" width="720" height="1152" alt="Book cover: “Let’s Eat Sometime” Means Goodbye — 50 Unwritten Rules of Everyday Korea, by Levenspiel ESP">
       </div>
       <div class="hero-copy">
-        <p class="kicker">Levenspiel ESP · QR Companion</p>
+        <p class="kicker">Levenspiel ESP · Notes from Seoul · QR Companion</p>
         <h1 id="page-title">“Let’s Eat Sometime” <em>Means Goodbye</em></h1>
         <p class="hero-sub">50 Unwritten Rules of Everyday Korea No Guidebook Will Tell You</p>
 
@@ -626,6 +626,16 @@ PAGE = r"""<!doctype html>
     </nav>
   </div>
 </section>
+
+<!-- ══════════════════ MAKER’S NOTE · “Why I made this” ══════════════════ -->
+<div class="wrap">
+  <aside class="makers-note" id="why" aria-labelledby="mn-title">
+    <p class="kicker">Why I made this</p>
+    <h2 id="mn-title">The notes I kept in my phone</h2>
+    <p>I’m a team lead in Seoul, and for years I’ve been the person my foreign colleagues and friends ask about the small things — why “let’s eat sometime” is a warm goodbye and not a dinner plan, why the pink seat on the subway stays empty, why you say hello in the elevator and then ride the rest of the way in silence. I kept answering the same questions, so after work I started typing them into my phone’s memo pad. This book — and this little quiz site — is that memo pad, finally tidied up.</p>
+    <p class="mn-sign">— Levenspiel ESP · Notes from Seoul</p>
+  </aside>
+</div>
 
 <!-- ══════════════════ QUIZ ══════════════════ -->
 <section class="sec sec-quiz" id="quiz" aria-labelledby="quiz-title">
@@ -726,7 +736,7 @@ PAGE = r"""<!doctype html>
       <article class="bookcard">
         <div class="bookcover"><img src="assets/books/ai-for-seniors.jpg" alt="Book cover: AI for Seniors Made Easy (Large Print)" loading="lazy" width="400" height="600"></div>
         <div class="bookbody">
-          <p class="booktag">Large Print · Practical AI</p>
+          <p class="booktag">ClearPage Guides · Large Print · Practical AI</p>
           <h3>AI for Seniors Made Easy</h3>
           <p class="bookhook">A Step-by-Step Guide to Using AI Assistants Safely for Everyday Tasks, Travel, Recipes &amp; Spotting Scams</p>
           <p class="bookprice">Kindle <b>$9.99</b> · Paperback <b>$16.99</b></p>
@@ -740,7 +750,7 @@ PAGE = r"""<!doctype html>
       <article class="bookcard">
         <div class="bookcover"><img src="assets/books/did-we-really-1960s.jpg" alt="Book cover: Did We Really Do That?! — The 1960s (Large Print)" loading="lazy" width="400" height="600"></div>
         <div class="bookbody">
-          <p class="booktag">Series · Book 1 · Trivia &amp; Family Games</p>
+          <p class="booktag">Retro Table Press · Trivia &amp; Family Games</p>
           <h3>Did We Really Do That?! — The 1960s</h3>
           <p class="bookhook">300+ nostalgic trivia questions, odd facts &amp; family conversation starters — with real 1960s photo-news behind QR codes.</p>
           <p class="bookprice">Kindle <b>$4.99</b> · Paperback <b>$12.99</b></p>
@@ -754,7 +764,7 @@ PAGE = r"""<!doctype html>
       <article class="bookcard wide">
         <div class="bookcover"><img src="assets/books/kpop-inc.jpg" alt="Book cover: Soft Power Case Study : K-POP INC." loading="lazy" width="400" height="320"></div>
         <div class="bookbody">
-          <p class="booktag">K-Culture · Soft Power Case Study</p>
+          <p class="booktag">Levenspiel ESP · K-Culture · Soft Power Case Study</p>
           <h3>Soft Power Case Study : K-POP INC.</h3>
           <p class="bookhook">How Korea turned pop into diplomatic and economic gravity — from BoA’s 2001 Oricon debut to the 2026 stadium economy.</p>
           <p class="bookprice">Kindle <b>$4.99</b> · Paperback <b>$9.99</b></p>
@@ -820,7 +830,7 @@ PAGE = r"""<!doctype html>
   <div class="wrap">
     <p><strong>“Let’s Eat Sometime” Means Goodbye</strong> — 50 Unwritten Rules of Everyday Korea No Guidebook Will Tell You · by Levenspiel ESP</p>
     <p>Get the book on <a href="https://www.amazon.com/dp/B0HWWM6YM4" target="_blank" rel="noopener">Kindle</a> or in <a href="https://www.amazon.com/dp/B0HWYZDF8V" target="_blank" rel="noopener">paperback</a> · Amazon ASINs B0HWWM6YM4 / B0HWYZDF8V</p>
-    <p class="fine">© 2026 Levenspiel ESP · lets-eat-sometime.vercel.app · free QR companion site</p>
+    <p class="fine">© 2026 Levenspiel ESP · Notes from Seoul · lets-eat-sometime.vercel.app · free QR companion site</p>
   </div>
 </footer>
 
