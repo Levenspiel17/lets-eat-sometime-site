@@ -403,8 +403,8 @@ def build_quiz_js() -> str:
         "      shareBtn: 'Share my score — copy text & link',\n"
         "      shareDone: 'Copied — paste it on X, Instagram or KakaoTalk.',\n"
         "      shareFail: 'Press and hold the card above to copy it.',\n"
-        "      moreKicker: 'More books by Levenspiel ESP',\n"
-        "      moreCta: 'Loved the quiz? Explore more books by Levenspiel ESP',\n"
+        "      moreKicker: 'More books from our imprints',\n"
+        "      moreCta: 'Loved the quiz? Explore more books from our imprints',\n"
         "      moreAllBtn: 'See all books & details',\n"
         "      fpTitle: 'Levenspiel Family Pass',\n"
         "      fpLine: 'One Question Sunday & all books in one hub',\n"
@@ -417,8 +417,8 @@ def build_quiz_js() -> str:
         "      shareBtn: '공유하기 — 텍스트·링크 복사',\n"
         "      shareDone: '복사됐어요 — X, 인스타그램, 카카오톡에 붙여 넣으세요.',\n"
         "      shareFail: '위 카드를 길게 눌러 복사해 주세요.',\n"
-        "      moreKicker: 'Levenspiel ESP의 다른 책',\n"
-        "      moreCta: '퀴즈, 재미있으셨나요? Levenspiel ESP의 다른 책도 둘러보세요',\n"
+        "      moreKicker: '우리 임프린트의 다른 책',\n"
+        "      moreCta: '퀴즈, 재미있으셨나요? 우리 임프린트의 다른 책도 둘러보세요',\n"
         "      moreAllBtn: '전체 책 보기',\n"
         "      fpTitle: 'Levenspiel Family Pass',\n"
         "      fpLine: '원 퀘스천 선데이 & 모든 책을 한곳에',\n"
@@ -728,9 +728,9 @@ PAGE = r"""<!doctype html>
 <!-- ══════════════════ MORE BOOKS ══════════════════ -->
 <section class="sec morebooks" id="more-books" aria-labelledby="mb-title">
   <div class="wrap">
-    <p class="kicker">From the same author</p>
-    <h2 id="mb-title">More books by Levenspiel ESP</h2>
-    <p class="sec-deck">Practical, large-print and family-friendly reads from the same author — each one with its own free companion site or magazine.</p>
+    <p class="kicker">From our imprints</p>
+    <h2 id="mb-title">More books from our imprints</h2>
+    <p class="sec-deck">Practical, large-print and family-friendly reads from our three imprints — each one with its own free companion site or magazine.</p>
 
     <div class="bookgrid">
       <article class="bookcard">
@@ -778,18 +778,18 @@ PAGE = r"""<!doctype html>
     </div>
 
     <div class="allbooks">
-      <h3>All books by Levenspiel ESP</h3>
+      <h3>All books from our imprints</h3>
       <ul>
         <li>
-          <span class="ab-title">“Let’s Eat Sometime” Means Goodbye</span> <span class="ab-this">You’re reading this one!</span>
+          <span class="ab-title">“Let’s Eat Sometime” Means Goodbye · Levenspiel ESP</span> <span class="ab-this">You’re reading this one!</span>
           <span class="ab-links"><a href="https://www.amazon.com/dp/B0HWWM6YM4?utm_source=lets_eat&amp;utm_medium=all_books&amp;utm_campaign=lets_eat_book" target="_blank" rel="noopener">Kindle $4.99</a> · <a href="https://www.amazon.com/dp/B0HWYZDF8V?utm_source=lets_eat&amp;utm_medium=all_books&amp;utm_campaign=lets_eat_book" target="_blank" rel="noopener">Paperback $12.99</a></span>
         </li>
         <li>
-          <span class="ab-title">AI for Seniors Made Easy (Large Print)</span>
+          <span class="ab-title">AI for Seniors Made Easy (Large Print) · ClearPage Guides</span>
           <span class="ab-links"><a href="https://www.amazon.com/dp/B0HX2TK5V9?utm_source=lets_eat&amp;utm_medium=all_books&amp;utm_campaign=more_books_ai_seniors" target="_blank" rel="noopener">Kindle $9.99</a> · <a href="https://www.amazon.com/dp/B0HX47GKMR?utm_source=lets_eat&amp;utm_medium=all_books&amp;utm_campaign=more_books_ai_seniors" target="_blank" rel="noopener">Paperback $16.99</a></span>
         </li>
         <li>
-          <span class="ab-title">Did We Really Do That?! — The 1960s (Large Print)</span>
+          <span class="ab-title">Did We Really Do That?! — The 1960s (Large Print) · Retro Table Press</span>
           <span class="ab-links"><a href="https://www.amazon.com/dp/B0HX3JWT6Y?utm_source=lets_eat&amp;utm_medium=all_books&amp;utm_campaign=more_books_1960s" target="_blank" rel="noopener">Kindle $4.99</a> · <a href="https://www.amazon.com/dp/B0HX3K3RJ7?utm_source=lets_eat&amp;utm_medium=all_books&amp;utm_campaign=more_books_1960s" target="_blank" rel="noopener">Paperback $12.99</a></span>
         </li>
         <li>
