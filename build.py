@@ -728,7 +728,7 @@ PAGE = r"""<!doctype html>
 <!-- ══════════════════ MORE BOOKS ══════════════════ -->
 <section class="sec morebooks" id="more-books" aria-labelledby="mb-title">
   <div class="wrap">
-    <p class="kicker">From our imprints</p>
+    <p class="kicker">Also from our imprints</p>
     <h2 id="mb-title">More books from our imprints</h2>
     <p class="sec-deck">Practical, large-print and family-friendly reads from our three imprints — each one with its own free companion site or magazine.</p>
 
